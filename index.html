@@ -519,6 +519,15 @@ Society, Lahore</p>
 .sheet .after{padding:24px 6px 6px}
 /* Save the Dates: one 20px gap between calendar, date panel and calendar buttons */
 .sheet .cal{margin-bottom:0}
+/* Small screens: keep the date circles inside their calendar column */
+.sheet .cal .dh i{width:min(30px,calc(100% - 7px));height:auto;aspect-ratio:1}
+/* Small screens: let the three event columns fit without touching */
+.sheet .scr{container:evp/inline-size}
+@container evp (max-width:286px){.sheet .under{padding:14px 8px}.sheet .ev{padding:0 3px}.sheet .evn{letter-spacing:.18em}.sheet .evw{font-size:9.5px;letter-spacing:0}}
+@container evp (max-width:200px){.sheet .under{padding:12px 4px}.sheet .ev{padding:0 1px}.sheet .evn{font-size:8.5px;letter-spacing:.1em}.sheet .evd{font-size:22px}.sheet .evw{font-size:8px}:root[lang=ur] .sheet .evw{font-size:10px;white-space:nowrap}}
+/* Bigger invisible tap area for the calendar buttons */
+#cal1,#cal2,#cal3{position:relative}
+#cal1::after,#cal2::after,#cal3::after{content:"";position:absolute;inset:-6px -3px}
 .sheet .scr{margin-top:12px}
 /* Add-to-calendar buttons fill like the highlighted 23/24/25 on hover or tap */
 .sheet .obtn{transition:background .3s,color .3s,box-shadow .3s,border-color .3s}
